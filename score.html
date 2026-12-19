@@ -139,7 +139,7 @@
 
             <button onclick="selectCategory('mixed')" 
                 class="btn-outline w-full py-5 text-xl font-light flex items-center justify-between px-6 btn-press group">
-                <span>Đôi Nam Nữ</span>
+                <span>Đôi Nam-Nữ</span>
                 <i class="fas fa-chevron-right text-sm text-gray-500 group-hover:text-white transition"></i>
             </button>
         </div>
@@ -315,8 +315,9 @@
         const API_URL = 'https://script.google.com/macros/s/AKfycbxUS7U8RhrhC98oAOtsBVr-ixrT1GyL1iFTY9OP3DhzasnQ34__x95ZhjsaxfeapXqsAA/exec'; 
 
         const CONFIG = {
-            team: { name: "Đôi Nam", knockout: "knockout", group: "vongloai" },
-            mixed: { name: "Đôi Nam Nữ", knockout: "knockout2", group: "vongloai2" }
+            // Tên tab và groupNames phải khớp với CATEGORIES trong index.html
+            team: { name: "Đôi Nam", knockout: "knockout2", group: "vongloai2", groupNames: ["E", "F", "G", "H"] },
+            mixed: { name: "Đôi Nam-Nữ", knockout: "knockout", group: "vongloai", groupNames: ["A", "B", "C", "D"] }
         };
 
         let selectedCategoryKey = ""; 
@@ -422,7 +423,7 @@
                 
                 const select = document.getElementById('group-select');
                 const listContainer = document.getElementById('group-team-list');
-                const groupNames = Object.keys(groupDataCache).sort();
+                const groupNames = CONFIG[selectedCategoryKey].groupNames.filter(g => groupDataCache[g]);
 
                 if (groupNames.length === 0) {
                     select.innerHTML = '<option>No Data</option>';
@@ -445,7 +446,7 @@
                 // Auto select group from URL if present
                 const params = new URLSearchParams(window.location.search);
                 const groupParam = params.get('group');
-                if (groupParam && groupDataCache[groupParam]) {
+                if (groupNames.includes(groupParam)) {
                     select.value = groupParam;
                     renderGroupTeams();
                 }
